@@ -7,13 +7,16 @@ const stylesHandler = MiniCssExtractPlugin.loader;
 
 /** @type {import("webpack").Configuration} */
 const config = {
-    entry: './src/index.ts',
+    entry: './src/index.tsx',
     output: {
         path: path.resolve(__dirname, 'dist'),
     },
     devServer: {
         open: true,
         host: 'localhost',
+        overlay: {
+            warnings: false
+        }
     },
     plugins: [
         new HtmlWebpackPlugin({
